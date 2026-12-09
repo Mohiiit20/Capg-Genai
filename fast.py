@@ -227,7 +227,8 @@ def delete_employee(emp_id: str):
 # 4. Serve Frontend Static Files
 # ==========================================
 @app.get("/")
+@app.get("/")
 def serve_frontend():
-    return FileResponse("static/index.html")
+    return FileResponse("index.html")
 
-app.mount("/", StaticFiles(directory="static"), name="static")
+app.mount("/", StaticFiles(directory="."), name="static")
